@@ -1,0 +1,26 @@
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://hibernate.sourceforge.net/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+    <session-factory>
+        <!-- JDBC connection settings (à adapter à ta base) -->
+        <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+        <!-- Port 3307 mappé sur le conteneur MySQL (voir docker-compose.yml) -->
+        <property name="hibernate.connection.url">jdbc:mysql://localhost:3307/company_db?useSSL=false&amp;serverTimezone=UTC&amp;allowPublicKeyRetrieval=true</property>
+        <property name="hibernate.connection.username">company</property>
+        <property name="hibernate.connection.password">company</property>
+
+        <!-- Dialect -->
+        <property name="hibernate.dialect">org.hibernate.dialect.MySQL8Dialect</property>
+
+        <!-- Behavior -->
+        <property name="hibernate.show_sql">true</property>
+        <property name="hibernate.hbm2ddl.auto">update</property>
+
+        <!-- Mappings -->
+        <mapping class="com.groupeisi.company.entities.Product"/>
+        <mapping class="com.groupeisi.company.entities.Purchases"/>
+        <mapping class="com.groupeisi.company.entities.Sales"/>
+    </session-factory>
+</hibernate-configuration>
+
